@@ -3,6 +3,7 @@ package ac.id.iaini.mhki.siakad;
 import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -20,6 +21,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.widget.Toast;
 import androidx.core.content.FileProvider;
+import androidx.core.view.WindowCompat;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
 import java.io.File;
@@ -40,14 +42,21 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
 
         if (getBridge() == null || getBridge().getWebView() == null) {
             return;
         }
 
         WebView webView = getBridge().getWebView();
-        WebSettings settings = webView.getSettings();
-        settings.setDomStorageEnabled(true);
+        WebSettings ws = webView.getSettings();
+        ws.setSupportZoom(true);
+        ws.setBuiltInZoomControls(true);
+        ws.setDisplayZoomControls(false);
+        ws.setUseWideViewPort(true);
+        ws.setLoadWithOverviewMode(true);
+        ws.setDomStorageEnabled(true);
+        webView.setBackgroundColor(Color.parseColor("#F0F4F3"));
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
         webView.addJavascriptInterface(new PdfJavaScriptInterface(webView), "SIAKADAndroid");
         getBridge().setWebViewClient(new SIAKADWebViewClient(getBridge()));
@@ -270,6 +279,27 @@ public class MainActivity extends BridgeActivity {
         @Override
         public void onPageFinished(WebView view, String url) {
             super.onPageFinished(view, url);
+            if (url.equals(view.getUrl())
+                && "script.google.com".equalsIgnoreCase(Uri.parse(url).getHost())) {
+                view.evaluateJavascript(
+                    "(function(){"
+                        + "if(!document.querySelector('meta[name=\"viewport\"]')){"
+                        + "var viewport=document.createElement('meta');"
+                        + "viewport.name='viewport';"
+                        + "viewport.content='width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes';"
+                        + "(document.head||document.documentElement).appendChild(viewport);"
+                        + "}"
+                        + "if(!document.getElementById('siakad-native-viewport-style')){"
+                        + "var style=document.createElement('style');"
+                        + "style.id='siakad-native-viewport-style';"
+                        + "style.textContent='html, body { margin: 0 !important; padding: 0 !important; width: 100% !important; height: 100% !important; min-height: 100dvh !important; overflow: hidden !important; background: #F0F4F3 !important; } "
+                        + "#sandboxFrame, iframe { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100% !important; height: 100% !important; border: none !important; }';"
+                        + "(document.head||document.documentElement).appendChild(style);"
+                        + "}"
+                        + "})();",
+                    null
+                );
+            }
             if (isTrustedAppPage(url)) {
                 view.evaluateJavascript(
                     "(function(){"

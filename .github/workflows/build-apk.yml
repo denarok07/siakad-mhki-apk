@@ -46,7 +46,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SIAKAD-S2-MHKI-APK
-          path: android/app/build/outputs/apk/debug/SIAKAD-S2-MHKI-v1.0.apk
+          path: android/app/build/outputs/apk/debug/SIAKAD-S2-MHKI-v1.0.1.apk
           if-no-files-found: error
 
       - name: Publish APK to GitHub Releases
@@ -55,4 +55,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
-          gh release upload "$GITHUB_REF_NAME" android/app/build/outputs/apk/debug/SIAKAD-S2-MHKI-v1.0.apk --clobber
+          gh release upload "$GITHUB_REF_NAME" android/app/build/outputs/apk/debug/SIAKAD-S2-MHKI-v1.0.1.apk --clobber
