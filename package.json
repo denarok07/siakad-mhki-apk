@@ -1,0 +1,17 @@
+{
+  "name": "siakad-s2-mhki",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android wrapper for the SIAKAD S2 MHKI Google Apps Script web app",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

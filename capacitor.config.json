@@ -1,0 +1,18 @@
+{
+  "appId": "ac.id.iaini.mhki.siakad",
+  "appName": "SIAKAD S2 MHKI",
+  "webDir": "www",
+  "server": {
+    "url": "https://script.google.com/macros/s/AKfycbyP1VBohJKqlCEDqB6WCCZOaA9Y58kwcL5Crf7mK_GQm1R8tR-Vo-TwdVFKm9lmvKzuoQ/exec",
+    "errorPath": "index.html",
+    "allowNavigation": [
+      "script.google.com",
+      "*.googleusercontent.com",
+      "accounts.google.com",
+      "drive.google.com",
+      "docs.google.com",
+      "s.id",
+      "iaini.ac.id"
+    ]
+  }
+}
